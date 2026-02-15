@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tu veux m'épouser ?</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ffe4ec, #ffd1dc 40%, #fff0f5);
+        overflow: hidden;
+      }
+
+      main {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.88);
+        padding: 2rem;
+        border-radius: 1.25rem;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        width: min(92vw, 560px);
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: clamp(1.7rem, 3vw, 2.5rem);
+        color: #c2185b;
+      }
+
+      p {
+        font-size: 1.1rem;
+        color: #444;
+        margin-bottom: 1.5rem;
+      }
+
+      .buttons {
+        position: relative;
+        height: 210px;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 0.85rem 1.5rem;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+
+      button:hover {
+        transform: scale(1.06);
+      }
+
+      #yes {
+        background: #e91e63;
+        color: white;
+      }
+
+      #no {
+        position: absolute;
+        top: 110px;
+        left: calc(50% + 70px);
+        background: #f8bbd0;
+        color: #5a1b35;
+      }
+
+      #message {
+        margin-top: 1rem;
+        min-height: 2rem;
+        font-size: 1.25rem;
+        color: #d81b60;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Mon amour... 💍</h1>
+      <p>Est-ce que tu veux m'épouser&nbsp;?</p>
+
+      <div class="buttons" id="playground">
+        <button id="yes" type="button">Oui ❤️</button>
+        <button id="no" type="button">Non 🙈</button>
+      </div>
+
+      <div id="message" aria-live="polite"></div>
+    </main>
+
+    <script>
+      const yesButton = document.getElementById("yes");
+      const noButton = document.getElementById("no");
+      const playground = document.getElementById("playground");
+      const message = document.getElementById("message");
+
+      const happyMessages = [
+        "Youpi !! Je t'aime fort 🥰",
+        "Promis, je prendrai soin de toi pour toujours 💖",
+        "C'est le plus beau OUI du monde ✨",
+      ];
+
+      function moveNoButton() {
+        const bounds = playground.getBoundingClientRect();
+        const buttonWidth = noButton.offsetWidth;
+        const buttonHeight = noButton.offsetHeight;
+
+        const maxX = Math.max(0, bounds.width - buttonWidth);
+        const maxY = Math.max(0, bounds.height - buttonHeight);
+
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        noButton.style.left = `${randomX}px`;
+        noButton.style.top = `${randomY}px`;
+      }
+
+      noButton.addEventListener("mouseenter", moveNoButton);
+      noButton.addEventListener("click", moveNoButton);
+
+      yesButton.addEventListener("click", () => {
+        const randomIndex = Math.floor(Math.random() * happyMessages.length);
+        message.textContent = happyMessages[randomIndex];
+      });
+    </script>
+  </body>
+</html>
